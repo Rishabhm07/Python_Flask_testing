@@ -7,7 +7,6 @@ def home():
 
 @app.route('/second/<name>')
 def second(name):
-     print(name)
      #print(name)
      #length = len(name)
 
