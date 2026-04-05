@@ -1,5 +1,4 @@
-from flask import Flask, request, render_template
-from datetime import datetime
+from flask import Flask, jsonify, request
 from dotenv import load_dotenv
 import os
 import pymongo
@@ -22,22 +21,10 @@ collection = db['flask-tutorial']
 # Create Flask app
 app = Flask(__name__)
 
-# Home route
-@app.route('/')
-def home():
-    day_of_week = datetime.today().strftime('%A')
-    current_time = datetime.now().strftime('%H:%M:%S')
-
-    return render_template(
-        'index.html',
-        day_of_week=day_of_week,
-        current_time=current_time
-    )
-
 # Submit route
 @app.route('/submit', methods=['POST'])
 def submit():
-    form_data = dict(request.form)
+    form_data = dict(request.json)
 
     collection.insert_one(form_data)
 
@@ -58,8 +45,8 @@ def view():
         'data': data
     }
 
-    return data
+    return jsonify(data)
 
 # Run app
 if __name__ == '__main__':
-    app.run(debug=True)
+ app.run(host='localhost', port=9000, debug=True)
